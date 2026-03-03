@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insert title here</title>
+</head>
+<body>
+       
+         <h1>게시글 등록</h1>
+ <form th:object="${boardDTO}" method="post" action="/insert">
+    제목: <input type="text" th:field="*{title}"><br>
+    내용: <textarea rows="10" cols="30" style="padding: 10px" th:field="*{text}"></textarea>><br>
+    작성자: <input type="text" th:field="*{writer}"><br>
+    <button id=button>등록</button>
+    
+</form>
+
+  <a href="/List">목록보기</a>
+</body>0
+</html>
+<script>
+        
+     let button= document.getElementById('button')
+     button.addEventListener('click',()=>{
+    	 alert("등록완료!")
+     })
+    
+     
+     
+</script>

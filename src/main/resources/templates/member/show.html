@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insert title here</title>
+</head>
+<body>
+     <p>멤버 페이지</p>
+       
+         <table>
+         <tr>
+             <th>번호</th> <th>아이디</th> <th>주소</th> <th>전화번호</th>
+         </tr>
+         <tr th:each="row : ${list}">
+              <td th:text="${row.id}"></td>
+              <td th:text="${row.name}"></td>
+              <td th:text="${row.age}"></td>
+              <td th:text="${row.email}"></td>
+              <td th:text="${row.createdAt}"></td>
+         </tr>
+     </table>
+</body>
+</html>

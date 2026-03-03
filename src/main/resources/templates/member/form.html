@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insert title here</title>
+</head>
+<body>
+ 
+  <form th:object="${memberInfo}" method="get" action="/member/add">
+    이름: <input type="text" th:field="*{name}"><br>
+    나이: <input type="number" th:field="*{age}"><br>
+    이메일: <input type="email" th:field="*{email}"><br>
+    <button type="submit">등록</button>
+</form>
+
+  <a href="/member/show">목록보기</a>
+</body>
+</html>
+<script>
+
+
+  
+  
+</script>

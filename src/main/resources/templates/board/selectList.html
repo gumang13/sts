@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insert title here</title>
+</head>
+<body>
+
+ <p>게시글 목록</p>
+       
+         <table>
+         <tr>
+             <th>번호</th> <th>제목</th>
+         </tr>
+         <tr th:each="row : ${list}" th:onclick="getId([[${row.id}]])" style="cursor:pointer;">
+              <td th:text="${row.id}"></td>       
+              <td th:text="${row.title}"></td>  
+         </tr>
+     </table>
+     <script th:inline="javascript">
+        // 1. 서버에서 보낸 list 데이터를 자바스크립트 배열로 받기
+        const boardList = [[${list}]];
+
+        // 2. 배열이 비어있는지 확인 (null 체크 포함)
+        if (!boardList || boardList.length === 0) {
+            alert("조회된 게시글이 없습니다. 첫 게시글을 작성해보세요!");
+            }
+            
+            function getId(id) {
+              
+                
+                location.href = "/selectOne?id=" + id;
+              
+     }
+         const message = [[${msg}]];
+           if (message) {
+                    alert(message);
+                }
+           
+    </script>
+
+</body>
+</html>
